@@ -49,7 +49,7 @@ export const TeaserCards = () => {
             <span className="cuedot"></span>
           </span>
           <span className="text-[15px] text-[#55613f] leading-normal">
-            Du commerce au code — trois étapes à dérouler, une page pour raconter l&apos;histoire.
+            Du commerce au code — quatre étapes à dérouler, une page pour raconter l&apos;histoire.
           </span>
         </span>
         <span className="inline-flex items-center gap-2 font-bold text-[15px] text-[#567d0e] whitespace-nowrap transition-transform group-hover:translate-x-2">

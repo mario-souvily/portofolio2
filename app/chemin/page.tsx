@@ -6,7 +6,7 @@ import { NavBar } from "../../components/site/NavBar";
 export const metadata: Metadata = {
   title: "Mon chemin - Mario Souvily-grieco | Développeur Web Fullstack",
   description:
-    "Le parcours de Mario Souvily-grieco : 20 ans dans le commerce, la formation O'clock, un stage chez Wiser — du commerce au code.",
+    "Le parcours de Mario Souvily-grieco : 20 ans dans le commerce, la formation O'clock, un stage chez Wiser, puis Sidexia où il porte seul le service IT — du commerce au code.",
   alternates: {
     canonical: "/chemin",
   },
@@ -29,7 +29,7 @@ export default function Chemin() {
           </div>
           <Timeline />
           <p className="text-[15px] text-[#55613f] max-w-xl text-center mt-6">
-            Trois vies, un fil rouge : comprendre les gens pour construire ce qui leur est utile.
+            Du commerce au code, un fil rouge : comprendre les gens pour construire ce qui leur est utile.
           </p>
         </div>
       </div>

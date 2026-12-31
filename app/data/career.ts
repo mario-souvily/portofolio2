@@ -1,5 +1,15 @@
 export const Parcours = [
   {
+    id: "sidexia",
+    monogram: "S",
+    title: "Sidexia",
+    role: "Software Engineer — seul au service IT",
+    description:
+      "Depuis octobre 2025, je porte seul le service IT : développement, architecture, DevOps, infrastructure, support. J'y construis DocGen et ses modules métier, dont le site MyCo Portage, et j'ai été tuteur d'un stagiaire développeur. En parallèle, je prépare le Bachelor Concepteur Développeur d'Applications.",
+    stack: ["React", "TypeScript", "Node.js", "Express", "MySQL", "Redis", "Claude API", "GitLab CI", "DevOps"],
+    date: "Oct. 2025 — aujourd'hui",
+  },
+  {
     id: "wiser",
     monogram: "W",
     title: "Wiser Solution",

@@ -7,7 +7,7 @@ import { NavBar } from "../../components/site/NavBar";
 export const metadata: Metadata = {
   title: "Moi - Mario Souvily-grieco | Développeur Web Fullstack",
   description:
-    "Qui est Mario Souvily-grieco ? Vingt ans de commerce, une reconversion réussie chez O'clock, un stage chez Wiser — portrait d'un développeur web fullstack.",
+    "Qui est Mario Souvily-grieco ? Vingt ans de commerce, une reconversion réussie chez O'clock, un stage chez Wiser, et depuis octobre 2025 seul aux commandes du service IT de Sidexia — portrait d'un développeur web fullstack.",
   alternates: {
     canonical: "/Moi",
   },
@@ -28,7 +28,7 @@ export default function Moi() {
               Moi, c&apos;est <span className="gradtext">Mario</span>
             </h1>
             <h2 className="text-xl md:text-2xl font-semibold text-[#567d0e]">
-              Développeur Web Fullstack
+              Développeur Web Fullstack · Sidexia
             </h2>
 
             <div className="flex flex-col gap-5 text-base md:text-lg leading-relaxed text-[#55613f]">
@@ -52,6 +52,19 @@ export default function Moi() {
                 </a>{" "}
                 pour un stage de six mois, où j&apos;ai contribué à la conception d&apos;une plateforme
                 de benchmark produit, tout en évoluant dans un environnement agile et collaboratif.
+              </p>
+              <p>
+                Depuis octobre 2025, je suis chez{" "}
+                <strong className="text-[#24310f]">Sidexia</strong>, seul au service IT : je
+                développe, je conçois l&apos;architecture, je gère le DevOps et l&apos;infrastructure,
+                et j&apos;y ai même été tuteur d&apos;un stagiaire. C&apos;est là que je construis{" "}
+                <Link
+                  href="/projets/docgen/"
+                  className="font-bold text-[#567d0e] hover:text-[#8aa312] underline underline-offset-2"
+                >
+                  DocGen
+                </Link>
+                , la plateforme de génération documentaire, et ses modules métier.
               </p>
               <p>
                 Mon objectif : continuer à progresser, relever de nouveaux défis techniques et

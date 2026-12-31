@@ -50,7 +50,7 @@ export const SideProjects: Project[] = [
   {
     slug: "docgen",
     title: "DocGen",
-    tagline: "Plateforme de génération documentaire et de modules métier, développée en alternance",
+    tagline: "Plateforme de génération documentaire et de modules métier, construite chez Sidexia",
     description:
       "Plateforme d'entreprise multi-sociétés : génération de documents Word à partir de modèles, puis des modules métier branchés dessus — CV, matching, portage salarial, prospection.",
     image: "/images/projets/docgen.png",
@@ -72,9 +72,9 @@ export const SideProjects: Project[] = [
     status: "private",
     statusLabel: "Projet d'entreprise — privé",
     period: "2025 — 2026",
-    context: "Alternance · Bachelor Concepteur Développeur d'Applications",
+    context: "Sidexia · Seul au service IT · Bachelor Concepteur Développeur d'Applications",
     story: [
-      "DocGen est le projet que je développe en alternance. Au départ, un générateur de documents : on dépose un modèle Word, l'application en extrait les champs, construit le formulaire correspondant, puis produit le document final — avec versions, chaînes de documents liés et pièces jointes.",
+      "DocGen est le projet que je développe chez Sidexia, où je porte seul le service IT, du code à la mise en production. Au départ, un générateur de documents : on dépose un modèle Word, l'application en extrait les champs, construit le formulaire correspondant, puis produit le document final — avec versions, chaînes de documents liés et pièces jointes.",
       "La plateforme est devenue multi-entreprises : chaque société active les modules dont elle a besoin, avec ses rôles et ses permissions. Les modules ci-dessous se sont ajoutés un à un, chacun avec sa documentation de reprise, ses tests et son déploiement continu.",
       "Projet privé : pas de dépôt public ni de démo en ligne. En revanche, j'en parle volontiers en détail en entretien.",
     ],
@@ -160,6 +160,44 @@ export const SideProjects: Project[] = [
     ],
   },
   {
+    slug: "myco-portage",
+    title: "MyCo Portage",
+    tagline: "Le site public du portage salarial : simulateur de revenu net et prise de contact",
+    description:
+      "Site vitrine et simulateur en ligne de MyCo Portage : l'indépendant renseigne son chiffre d'affaires, ses frais et sa situation, obtient son revenu net et laisse ses coordonnées. C'est la partie « lead » du module portage de DocGen.",
+    image: "/images/projets/myco-portage.png",
+    images: [
+      {
+        src: "/images/projets/myco-portage.png",
+        alt: "MyCo Portage — la page d'accueil du site",
+        caption: "La page d'accueil : indépendant dans les faits, salarié sur la fiche de paie",
+      },
+      {
+        src: "/images/projets/myco-portage-simulateur.png",
+        alt: "MyCo Portage — le simulateur de revenu en cinq étapes",
+        caption: "Le simulateur : chiffre d'affaires et frais, statut, situation, lissage, résultat",
+      },
+    ],
+    stacks: ["React", "TypeScript", "Vite", "React Router", "Recharts", "API DocGen", "Node.js", "Express"],
+    url: "https://mycoentreprise.com/",
+    status: "live",
+    statusLabel: "En ligne",
+    period: "2026",
+    context: "Sidexia · Projet d'entreprise",
+    story: [
+      "MyCo Portage est la face publique du module de portage salarial de DocGen. Le site explique le portage — indépendant dans les faits, salarié sur la fiche de paie —, présente les offres, répond aux questions fréquentes et mène au simulateur.",
+      "Le simulateur enchaîne cinq étapes : chiffre d'affaires et frais, au forfait ou au TJM, puis statut, situation, lissage et résultat. Le calcul se fait côté serveur, vérifié par des jeux de résultats de référence. Le revenu net s'affiche à l'écran et part par email dès que la personne laisse ses coordonnées ; la simulation reste modifiable dans son espace.",
+      "Côté entreprise, chaque simulation enregistrée devient un lead dans DocGen, attribué à un commercial qui reprend le dossier là où l'indépendant l'a laissé. Les textes du site se modifient directement à l'écran par l'administrateur.",
+    ],
+    highlights: [
+      "Simulateur de revenu net en cinq étapes, au forfait ou au TJM",
+      "Calcul côté serveur, vérifié par des résultats de référence",
+      "Résultat envoyé par email, simulation reprise dans un espace personnel",
+      "Chaque simulation devient un lead attribué à un commercial dans DocGen",
+      "Site public en ligne, séparé de l'application interne",
+    ],
+  },
+  {
     slug: "clara",
     title: "Clara",
     tagline: "Assistante vocale personnelle, qui parle, écoute et agit sur mon PC",
@@ -238,22 +276,10 @@ export const SideProjects: Project[] = [
   {
     slug: "my-little-english-world",
     title: "My Little English World",
-    tagline: "L'anglais pour les enfants, en deux applis : 3-8 ans et 9-15 ans",
+    tagline: "L'anglais pour les 3-8 ans, en jouant avec un compagnon qui grandit",
     description:
-      "Deux applis pour apprendre l'anglais en jouant : My Little English World pour les 3-8 ans, My English World pour les 9-15 ans. Un seul code, en APK Android, en PWA et dans Clara.",
+      "Appli d'anglais pour les 3-8 ans : leçons de quatre mots, vraie voix anglaise, mini-jeux, histoires, chansons et un compagnon qui grandit. En APK Android, en PWA et dans Clara.",
     image: "/images/projets/my-little-english-world.png",
-    images: [
-      {
-        src: "/images/projets/my-little-english-world.png",
-        alt: "My Little English World — l'écran d'accueil des petits",
-        caption: "My Little English World, pour les 3-8 ans",
-      },
-      {
-        src: "/images/projets/my-english-world.png",
-        alt: "My English World — le tableau des paliers des grands",
-        caption: "My English World, pour les 9-15 ans",
-      },
-    ],
     stacks: ["Next.js 16", "React", "TypeScript", "Tailwind", "Capacitor", "Android", "Supabase", "GitHub Actions"],
     gitHub: "https://github.com/mario-souvily/my-little-english-world",
     status: "open",
@@ -263,15 +289,42 @@ export const SideProjects: Project[] = [
     story: [
       "Je l'ai construite pour mes filles. Un parcours en niveaux, du plus simple au plus difficile, avec des leçons de quatre mots au plus, des images parlantes, une vraie voix anglaise enregistrée, et des consignes en français d'abord.",
       "Autour des leçons : un compagnon qui grandit, des mini-jeux (Simon says, bingo, puzzle, coloriage, karaoké), des histoires d'aujourd'hui, des chansons, une chasse au trésor, le mot du jour, des défis, des diplômes, un mode voiture, un jeu à deux — et un espace parent avec bilan, fiches à imprimer et sauvegarde.",
-      "Le même dépôt fabrique une seconde appli pour les 9-15 ans, My English World, avec des paliers, de l'entraînement libre, un mémo et des bilans. Export statique Next.js : la même base de code devient un APK Android signé par GitHub Actions, une PWA sur PC, et une plaque dans Clara. Sans compte : un code famille et Supabase pour partager les progrès entre appareils.",
+      "Export statique Next.js : la même base de code devient un APK Android signé par GitHub Actions, une PWA sur PC, et une plaque dans Clara. Sans compte : un code famille et Supabase pour partager les progrès entre appareils. Le même dépôt fabrique aussi My English World, pour les 9-15 ans — elle a sa propre carte.",
     ],
     highlights: [
-      "Une base de code, deux applis, trois façons de l'ouvrir",
+      "Une base de code, trois façons de l'ouvrir : APK, PWA, Clara",
       "Parcours en quatre niveaux puis « My first grammar »",
+      "Un compagnon qui grandit et une maison à meubler avec les étoiles",
       "Voix anglaise enregistrée, lecture continue des histoires",
       "Partage des progrès entre appareils, sans compte",
       "APK construit et signé automatiquement par GitHub Actions",
       "Édition publique prête pour Google Play",
+    ],
+  },
+  {
+    slug: "my-english-world",
+    title: "My English World",
+    tagline: "L'anglais pour les 9-15 ans : six paliers, du A1 au début du B1",
+    description:
+      "La grande sœur de My Little English World : six paliers à débloquer, vocabulaire, grammaire, écoute, lecture, expression orale, et un bilan pour passer au suivant. Même dépôt, même moteur, habillage pensé pour les ados.",
+    image: "/images/projets/my-english-world.png",
+    stacks: ["Next.js 16", "React", "TypeScript", "Tailwind", "Capacitor", "Android", "GitHub Actions"],
+    gitHub: "https://github.com/mario-souvily/my-little-english-world",
+    status: "open",
+    statusLabel: "Open source",
+    period: "Décembre 2026 — en cours",
+    context: "Projet personnel, pour mes filles",
+    story: [
+      "Un adolescent ne veut pas d'une appli à licorne. My English World reprend le moteur de l'appli des petits — stockage, voix enregistrées, micro, sauvegarde par code — avec un fond sombre, des points, une série de jours et des conversations qui ressemblent à une messagerie.",
+      "Six paliers, de Starter (A1) à Champion (début du B1), chacun avec cinq sections : Vocabulary, Grammar, Listening, Reading, Speaking. Un bilan de douze questions ferme le palier ; neuf bonnes réponses ouvrent le suivant. Au total 1 278 mots, 60 règles de grammaire énoncées simplement, 30 textes et des dizaines de conversations, tous dits par une vraie voix.",
+      "Pas d'écriture au clavier, pas de compte, aucun prénom ni serveur dans l'appli : elle est prête pour Google Play. Un entraînement libre, un mémo et dix-neuf badges complètent le parcours. Elle sort du même dépôt que My Little English World : une variable de build choisit l'appli, et un script retire de chacune ce qui appartient à l'autre.",
+    ],
+    highlights: [
+      "Six paliers verrouillés par des cadenas, du A1 au début du B1",
+      "1 278 mots, 60 règles, 30 textes, le tout avec voix enregistrées",
+      "Tranche d'âge 9-11 ou 12-15 : la difficulté change, pas le contenu",
+      "Entraînement libre, mémo, badges et série de jours",
+      "Même dépôt que l'appli des petits : une variable de build choisit l'appli",
     ],
   },
   {
