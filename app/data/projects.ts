@@ -120,7 +120,7 @@ export const SideProjects: Project[] = [
         stack: ["BullMQ", "Redis", "Claude API", "Socket.io"],
       },
       {
-        title: "Jumper : simulateur de portage salarial",
+        title: "MyCo Portage : simulateur de portage salarial",
         summary:
           "Simulateur de revenu net en portage salarial, activable par entreprise : simulateur public pour les prospects, espace commercial pour les leads.",
         points: [
