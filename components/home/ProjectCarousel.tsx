@@ -1,7 +1,22 @@
 "use client";
-import { SideProjects } from "@/app/data/projects";
+import { SideProjects, type ProjectStatus } from "@/app/data/projects";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
+
+const Arrow = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+    <path d="M5 12 L19 12 M13 6 L19 12 L13 18"></path>
+  </svg>
+);
+
+/* Pastille d'état affichée à la place d'un lien externe quand le projet n'en a pas */
+const statusStyle: Record<ProjectStatus, string> = {
+  open: "bg-[#eef8d8] text-[#4a7010]",
+  live: "bg-[#eef8d8] text-[#4a7010]",
+  private: "bg-[#faf4cf] text-[#8a7a10]",
+  wip: "bg-[#f4f9e8] text-[#567d0e]",
+};
 
 export const ProjectCarousel = () => {
   const [idx, setIdx] = useState(0);
@@ -14,69 +29,81 @@ export const ProjectCarousel = () => {
           PORTFOLIO
         </span>
         <h2 className="text-3xl md:text-5xl font-extrabold text-[#24310f]">Mes projets récents</h2>
-        <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#567d0e]">
+        <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#567d0e] text-center">
           <span className="cuedot"></span>
-          Clique sur l&apos;image pour visiter le projet — flèches ou cartes pour naviguer
+          Clique sur l&apos;image pour découvrir le projet — flèches ou cartes pour naviguer
         </div>
       </div>
 
-      <div className="relative h-[540px] md:h-[660px]">
+      <div className="relative h-[560px] md:h-[680px]">
         {SideProjects.map((project, i) => {
-          /* Position en boucle : -1 (à gauche), 0 (au centre), +1 (à droite) */
+          /* Position en boucle : -1 (à gauche), 0 (au centre), +1 (à droite), le reste caché derrière */
           const off = ((((i - idx) % total) + total + 1) % total) - 1;
           const active = off === 0;
-          const href = project.url || project.gitHub;
-          const hrefLabel = project.url ? "Visiter le site ↗" : "Voir le code ↗";
+          const visible = off >= -1 && off <= 1;
+          const href = `/projets/${project.slug}/`;
           return (
             <div
-              key={project.id}
+              key={project.slug}
               onClick={() => !active && setIdx(i)}
               className="absolute left-1/2 top-0 w-[88vw] max-w-[660px]"
               style={{
                 transform: `translateX(calc(-50% + ${off * 92}%)) scale(${active ? 1 : 0.85})`,
-                opacity: active ? 1 : 0.55,
-                zIndex: active ? 3 : 1,
+                opacity: active ? 1 : visible ? 0.55 : 0,
+                zIndex: active ? 3 : visible ? 1 : 0,
+                pointerEvents: visible ? "auto" : "none",
                 cursor: active ? "default" : "pointer",
                 transition: "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease",
               }}
             >
               <div className="bg-white rounded-[28px] shadow-[0_30px_70px_rgba(60,90,30,0.16)] p-4">
-                {active && href ? (
-                  <a
+                {active ? (
+                  <Link
                     href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
                     className="group relative block overflow-hidden rounded-[18px]"
-                    aria-label={`${hrefLabel} — ${project.title}`}
+                    aria-label={`Découvrir le projet ${project.title}`}
                   >
                     <Image
                       src={project.image}
-                      alt={`Aperçu du site ${project.title}`}
+                      alt={`Aperçu de ${project.title}`}
                       width={880}
                       height={556}
-                      className="w-full h-52 md:h-[340px] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="w-full h-52 md:h-[340px] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <span className="absolute inset-0 flex items-center justify-center bg-[#1c2413]/0 transition-colors duration-300 group-hover:bg-[#1c2413]/25">
                       <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white text-[#24310f] font-bold text-sm py-2.5 px-5 rounded-full shadow-[0_10px_26px_rgba(30,40,15,0.3)]">
-                        {hrefLabel}
+                        Découvrir le projet →
                       </span>
                     </span>
-                  </a>
+                  </Link>
                 ) : (
                   <Image
                     src={project.image}
-                    alt={`Aperçu du site ${project.title}`}
+                    alt={`Aperçu de ${project.title}`}
                     width={880}
                     height={556}
-                    className="w-full h-52 md:h-[340px] object-cover rounded-[18px]"
+                    className="w-full h-52 md:h-[340px] object-cover object-top rounded-[18px]"
                   />
                 )}
                 <div className="pt-5 px-3 pb-3 flex flex-col gap-3 items-start">
-                  <h3 className="text-2xl md:text-[27px] font-bold text-[#24310f]">{project.title}</h3>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h3 className="text-2xl md:text-[27px] font-bold text-[#24310f]">
+                      {active ? (
+                        <Link href={href} onClick={(e) => e.stopPropagation()} className="hover:text-[#567d0e] transition-colors">
+                          {project.title}
+                        </Link>
+                      ) : (
+                        project.title
+                      )}
+                    </h3>
+                    <span className={`rounded-full py-1 px-3 text-[12px] font-bold ${statusStyle[project.status]}`}>
+                      {project.statusLabel}
+                    </span>
+                  </div>
                   <p className="text-[15px] leading-relaxed text-[#55613f] text-left">{project.description}</p>
                   <div className="flex flex-wrap gap-2">
-                    {project.stacks.map((stack, s) => (
+                    {project.stacks.slice(0, 6).map((stack, s) => (
                       <span
                         key={stack}
                         className={
@@ -88,20 +115,31 @@ export const ProjectCarousel = () => {
                         {stack}
                       </span>
                     ))}
+                    {project.stacks.length > 6 && (
+                      <span className="bg-white text-[#567d0e] border border-[#e4ecd3] rounded-full py-1.5 px-3.5 text-xs font-semibold">
+                        +{project.stacks.length - 6}
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-3 mt-1.5">
+                    <Link
+                      href={href}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-2 grad-vert text-white text-sm font-bold py-2.5 px-5 rounded-full shadow-[0_8px_20px_rgba(90,140,20,0.25)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(90,140,20,0.3)]"
+                    >
+                      Découvrir
+                      <Arrow />
+                    </Link>
                     {project.url && (
                       <a
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-2 grad-vert text-white text-sm font-bold py-2.5 px-5 rounded-full shadow-[0_8px_20px_rgba(90,140,20,0.25)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(90,140,20,0.3)]"
+                        className="inline-flex items-center gap-2 bg-white text-[#24310f] border border-[#e4ecd3] text-sm font-bold py-2.5 px-5 rounded-full transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(60,90,30,0.14)]"
                       >
                         Voir le site
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                          <path d="M5 12 L19 12 M13 6 L19 12 L13 18"></path>
-                        </svg>
+                        <Arrow />
                       </a>
                     )}
                     {project.gitHub && (
@@ -113,15 +151,8 @@ export const ProjectCarousel = () => {
                         className="inline-flex items-center gap-2 bg-[#1c2413] text-[#eef8d8] text-sm font-bold py-2.5 px-5 rounded-full transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(30,40,15,0.3)]"
                       >
                         GitHub
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                          <path d="M5 12 L19 12 M13 6 L19 12 L13 18"></path>
-                        </svg>
+                        <Arrow />
                       </a>
-                    )}
-                    {!project.url && !project.gitHub && (
-                      <span className="inline-flex items-center bg-[#f4f9e8] text-[#567d0e] text-sm font-semibold py-2.5 px-5 rounded-full">
-                        Refonte en cours — bientôt en ligne
-                      </span>
                     )}
                   </div>
                 </div>
@@ -145,10 +176,11 @@ export const ProjectCarousel = () => {
         <div className="flex gap-2 items-center">
           {SideProjects.map((project, i) => (
             <button
-              key={project.id}
+              key={project.slug}
               type="button"
               onClick={() => setIdx(i)}
               aria-label={`Aller au projet ${project.title}`}
+              title={project.title}
               className="h-[9px] rounded-full border-none cursor-pointer p-0 transition-all"
               style={{
                 width: i === idx ? 30 : 9,
