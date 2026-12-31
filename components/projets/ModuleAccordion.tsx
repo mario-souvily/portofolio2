@@ -62,6 +62,19 @@ export const ModuleAccordion = ({ modules }: { modules: ProjectModule[] }) => {
                         ))}
                       </ul>
                     )}
+                    {module.url && (
+                      <a
+                        href={module.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="self-start inline-flex items-center gap-2 grad-vert text-white text-sm font-bold py-2.5 px-5 rounded-full shadow-[0_8px_20px_rgba(90,140,20,0.25)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(90,140,20,0.3)]"
+                      >
+                        {module.urlLabel ?? "Voir le site"}
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                          <path d="M5 12 L19 12 M13 6 L19 12 L13 18"></path>
+                        </svg>
+                      </a>
+                    )}
                     <div className="flex flex-wrap gap-2">
                       {module.stack.map((item) => (
                         <span key={item} className="bg-[#f4f9e8] text-[#4a7010] rounded-full py-1 px-3 text-xs font-semibold">

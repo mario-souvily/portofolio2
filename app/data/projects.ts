@@ -6,6 +6,9 @@ export type ProjectModule = {
   summary: string;
   points?: string[];
   stack: string[];
+  /** Lien public, s'il existe (site, simulateur en ligne…) */
+  url?: string;
+  urlLabel?: string;
 };
 
 export type ProjectImage = {
@@ -129,6 +132,8 @@ export const SideProjects: Project[] = [
           "Leads, attribution aux commerciaux, espace prospect avec reprise de simulation",
         ],
         stack: ["React", "Material UI", "Moteur de calcul serveur", "Cypress"],
+        url: "https://mycoentreprise.com/",
+        urlLabel: "Voir le simulateur en ligne",
       },
       {
         title: "Prospection : entreprises, contacts, candidats",
