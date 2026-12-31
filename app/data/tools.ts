@@ -32,4 +32,12 @@ export const tools: {
   { name: "Sequelize", cat: "data", x: 600, y: 330, rot: 3, delay: 1.4, size: 3 },
   { name: "Git & GitHub", cat: "tools", x: 830, y: 360, rot: -2, delay: 0.7, size: 3 },
   { name: "Docker", cat: "tools", x: 1030, y: 150, rot: 2, delay: 1.1, size: 3 },
+  /* Arrivés avec DocGen, Clara, Fit Tracker et les applis des enfants */
+  { name: "Vite", cat: "tools", x: 300, y: 30, rot: 3, delay: 1.3, size: 3 },
+  { name: "Capacitor", cat: "front", x: 480, y: 200, rot: -3, delay: 0.1, size: 3 },
+  { name: "Expo / React Native", cat: "front", x: 960, y: 20, rot: -2, delay: 1.5, size: 3 },
+  { name: "Claude Agent SDK", cat: "back", x: 720, y: 272, rot: 2, delay: 0.45, size: 3 },
+  { name: "MySQL", cat: "data", x: 250, y: 292, rot: -3, delay: 1.25, size: 3 },
+  { name: "Supabase", cat: "data", x: 990, y: 312, rot: 2, delay: 0.85, size: 3 },
+  { name: "Jest & Cypress", cat: "tools", x: 490, y: 392, rot: -2, delay: 0.95, size: 3 },
 ];

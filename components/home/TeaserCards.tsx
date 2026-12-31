@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { tools } from "@/app/data/tools";
 
 /* Les deux grandes cartes qui invitent à visiter les pages Jardin et Chemin */
 export const TeaserCards = () => {
@@ -20,7 +21,7 @@ export const TeaserCards = () => {
             <span className="cuedot"></span>
           </span>
           <span className="text-[15px] text-[#55613f] leading-normal">
-            13 technos à faire fleurir par catégorie — une page entière pour jouer avec.
+            {tools.length} technos à faire fleurir par catégorie — une page entière pour jouer avec.
           </span>
         </span>
         <span className="inline-flex items-center gap-2 font-bold text-[15px] text-[#567d0e] whitespace-nowrap transition-transform group-hover:translate-x-2">
